@@ -7,7 +7,7 @@ nav{position:absolute;right:max(3.3vw,env(safe-area-inset-right));top:max(3.8vh,
 .greeting{position:absolute;pointer-events:none;right:4.3%;bottom:4.6%;text-align:right;color:#fffaee;text-shadow:0 0 15px #95abd0,0 1px 5px #152038}.greeting h1{font:clamp(44px,5.8vw,115px)/.94 "Edwardian Script ITC","Kunstler Script","Snell Roundhand","Apple Chancery","URW Chancery L",cursive;margin:0;font-weight:400}.greeting p{font:10px/1.4 Georgia,serif;letter-spacing:.48em;margin:10px 0 0;color:#c3cfe1}
 .wish{position:absolute;left:0;top:0;pointer-events:none;text-align:center;color:#f2fbff;
 font-family:"Edwardian Script ITC","Kunstler Script","Snell Roundhand","Apple Chancery","URW Chancery L","STKaiti","KaiTi","楷体","Songti SC","Noto Serif SC",serif;
-font-weight:400;line-height:1.8;letter-spacing:.14em;opacity:0;transition:opacity 2s var(--ease) 1.4s;
+font-weight:400;line-height:1.8;letter-spacing:.14em;opacity:0;transition:opacity 2s var(--ease);
 text-shadow:0 0 16px #8ec5ee,0 0 42px #5f9dd066,0 1px 5px #152038}
 .wish.on{opacity:1}
 .wish span{display:block}
@@ -225,7 +225,7 @@ function draw(ms){
  ctx.globalAlpha=(.21+s.d*.42)*clamp(f*16)*clamp((1-f)*17);
  if(s.d>.90){wash(ctx,x,y,r*2.5,[[0,'#e8f7ff88'],[.63,'#bde4ff5b'],[.88,'#d9f1ff4a'],[1,'#b3dcf000']]);continue}
  ctx.beginPath();ctx.arc(x,y,Math.max(.3,r),0,TAU);ctx.fillStyle=s.d>.84?'#b9e2ff':'#e6f6ff';ctx.fill()}
- ctx.globalAlpha=1;if(!motion.matches||manual)raf=requestAnimationFrame(draw);
+ ctx.globalAlpha=1;if(t>=10.1)wishEl.classList.add('on');if(!motion.matches||manual)raf=requestAnimationFrame(draw);
 }
 function layoutWish(){
  if(!wishEl)return;
@@ -238,7 +238,7 @@ function layoutWish(){
  wishEl.style.top=Math.round(Math.max(H*.04,Math.min(H*.88-h,treeMid-h/2)))+'px';
 }
 function redraw(){cancelAnimationFrame(raf);setup();setCode();layoutWish();draw(performance.now())}
-document.querySelector('#replay').onclick=()=>{manual=true;start=performance.now();cancelAnimationFrame(raf);draw(start)};
+document.querySelector('#replay').onclick=()=>{manual=true;start=performance.now();wishEl.classList.remove('on');cancelAnimationFrame(raf);draw(start)};
 document.querySelector('#snow').onclick=e=>{many=!many;e.currentTarget.setAttribute('aria-pressed',String(many));cancelAnimationFrame(raf);draw(performance.now())};
-new ResizeObserver(redraw).observe(canvas);requestAnimationFrame(()=>wishEl&&wishEl.classList.add('on'));motion.addEventListener('change',()=>{manual=false;redraw()});document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden)draw(performance.now())});redraw();
+new ResizeObserver(redraw).observe(canvas);motion.addEventListener('change',()=>{manual=false;redraw()});document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden)draw(performance.now())});redraw();
 </script></html>
