@@ -133,7 +133,7 @@ function gift(c,[x,y,w,h,k,mat]){
 let W,H,S,X,Y,back,compact,many=false,start=performance.now(),raf,manual=false;const wishEl=document.getElementById('wish');const motion=matchMedia('(prefers-reduced-motion: reduce)');
 function setup(){
  W=canvas.clientWidth;H=canvas.clientHeight;const d=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);
- compact=W/H<.8;S=compact?Math.min(W/450,H/742):Math.min(W/950,H/640);X=W*(compact?.50:.55);Y=(H-S*640)*(compact?.39:.5)+(compact?-8:0);
+ compact=W/H<.8;S=compact?Math.min(W/800,H/742):Math.min(W/950,H/640);X=W*(compact?.275:.55);Y=(H-S*640)*(compact?.39:.5)+(compact?-8:0);
  back=surface(canvas.width,canvas.height);const c=back.getContext('2d');c.scale(canvas.width/W,canvas.height/H);state=90212;
  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#02050d');sky.addColorStop(.42,'#050c19');sky.addColorStop(.8,'#0a1526');sky.addColorStop(1,'#060d19');c.fillStyle=sky;c.fillRect(0,0,W,H);
  wash(c,X,Y+S*510,360*S,[[0,'#50729a99'],[.38,'#354f726e'],[.75,'#1c314838'],[1,'#192d4400']],1.52,.74);
@@ -229,27 +229,13 @@ function draw(ms){
 }
 function layoutWish(){
  if(!wishEl)return;
- const treeRight=X+208*S,treeMid=Y+335*S,avail=W-treeRight-24;
- if(!compact&&avail>200){
-  const w=Math.min(avail,470);
-  wishEl.style.width=Math.round(w)+'px';
-  wishEl.style.left=Math.round(treeRight+(avail-w)/2)+'px';
-  wishEl.style.fontSize=Math.max(15,Math.min(30,w/7.4)).toFixed(2)+'px';
-  const h=wishEl.offsetHeight;
-  wishEl.style.top=Math.round(Math.max(H*.07,Math.min(H*.82-h,treeMid-h/2)))+'px';
- }else{
-  const w=Math.min(W*.9,470);
-  wishEl.style.width=Math.round(w)+'px';
-  wishEl.style.left=Math.round((W-w)/2)+'px';
-  const gEl=document.querySelector('.greeting'),room=(gEl?gEl.getBoundingClientRect().top:H)-12,base=Y+598*S;
-  let fs=Math.max(13,Math.min(21,W*.048)),h=0;
-  for(let i=0;i<18;i++){
-   wishEl.style.fontSize=fs.toFixed(2)+'px';h=wishEl.offsetHeight;
-   if(base+h<=room||fs<=13.01)break;
-   fs-=0.5;
-  }
-  wishEl.style.top=Math.round(Math.max(base,Math.min(room-h,room-h)))+'px';
- }
+ const treeRight=X+208*S,gutter=compact?10:24;
+ const w=Math.min(W-treeRight-gutter,470);
+ wishEl.style.width=Math.round(w)+'px';
+ wishEl.style.left=Math.round(treeRight+gutter)+'px';
+ wishEl.style.fontSize=Math.max(12,Math.min(compact?22:30,w/13)).toFixed(2)+'px';
+ const h=wishEl.offsetHeight,treeMid=Y+335*S;
+ wishEl.style.top=Math.round(Math.max(H*.04,Math.min(H*.88-h,treeMid-h/2)))+'px';
 }
 function redraw(){cancelAnimationFrame(raf);setup();setCode();layoutWish();draw(performance.now())}
 document.querySelector('#replay').onclick=()=>{manual=true;start=performance.now();cancelAnimationFrame(raf);draw(start)};
